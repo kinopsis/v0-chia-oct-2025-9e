@@ -213,7 +213,7 @@ export default function Page() {
                   continuación para acceder al portal oficial de radicación.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Link href="http://200.122.252.9:8083/Proceso/PQRs.aspx" target="_blank" rel="noopener noreferrer">
+                  <Link href="http://200.122.252.9/Proceso/PQRs.aspx" target="_blank" rel="noopener noreferrer">
                     <Button size="lg" className="w-full sm:w-auto">
                       <FileText className="h-5 w-5 mr-2" />
                       Ir al Portal de Radicación
