@@ -3,6 +3,9 @@
 # Dependencies
 node_modules
 .pnpm-store
+# Stale pnpm lockfile - project uses npm/package-lock.json. If it reaches the
+# build context, Next.js detects pnpm (not installed in the image) and fails.
+pnpm-lock.yaml
 
 # Next.js output
 .next
