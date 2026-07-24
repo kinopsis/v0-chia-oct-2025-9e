@@ -1,21 +1,24 @@
 # =============================================================================
 # STAGE 1: Dependency Installation
 # =============================================================================
-FROM node:22.13.0-alpine3.20 AS deps
-RUN apk add --no-cache libc6-compat
+# Debian-based (glibc) instead of Alpine (musl). Next.js 16 / Turbopack rely on
+# prebuilt native binaries (@next/swc); on Alpine/musl the Turbopack production
+# build fails during "Collecting page data" with "createContext is not a
+# function", while it builds fine on glibc. node:*-slim is the recommended base
+# for Next.js apps with native dependencies.
+FROM node:22.13.0-slim AS deps
 WORKDIR /app
 
 # Copy lock files first for efficient caching
 COPY package.json package-lock.json* ./
 # The committed lock file is a stub; remove it and install fresh from package.json.
-# next is pinned to an exact version in package.json to avoid resolving a newer
-# release whose Turbopack build breaks ("createContext is not a function").
+# next is pinned to an exact version in package.json for a reproducible build.
 RUN rm -f package-lock.json && npm install
 
 # =============================================================================
 # STAGE 2: Build Application
 # =============================================================================
-FROM node:22.13.0-alpine3.20 AS builder
+FROM node:22.13.0-slim AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -30,7 +33,7 @@ RUN npm run build
 # =============================================================================
 # STAGE 3: Production Runtime
 # =============================================================================
-FROM node:22.13.0-alpine3.20 AS runner
+FROM node:22.13.0-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -38,9 +41,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Security: Create a non-root user
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+# Security: Create a non-root user (Debian shadow-utils syntax)
+RUN groupadd --system --gid 1001 nodejs && \
+    useradd --system --uid 1001 --gid nodejs nextjs
 
 # Copy essential files from builder
 COPY --from=builder /app/public ./public
