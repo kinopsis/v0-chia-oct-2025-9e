@@ -1,17 +1,13 @@
 # =============================================================================
 # STAGE 1: Dependency Installation
 # =============================================================================
-# Debian-based (glibc) instead of Alpine (musl). Next.js 16 / Turbopack rely on
-# prebuilt native binaries (@next/swc); on Alpine/musl the Turbopack production
-# build fails during "Collecting page data" with "createContext is not a
-# function", while it builds fine on glibc. node:*-slim is the recommended base
-# for Next.js apps with native dependencies.
 FROM node:22.13.0-slim AS deps
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
 # Copy lock files first for efficient caching
 COPY package.json package-lock.json* ./
-# The committed lock file is a stub; remove it and install fresh from package.json.
+# The repo lock is an incomplete stub; remove it and install fresh from package.json.
 # next is pinned to an exact version in package.json for a reproducible build.
 RUN rm -f package-lock.json && npm install
 
@@ -27,7 +23,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
-# Next.js 15 standalone output is defined in next.config.mjs
+# Next.js standalone output is defined in next.config.mjs
 RUN npm run build
 
 # =============================================================================
@@ -41,7 +37,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Security: Create a non-root user (Debian shadow-utils syntax)
+# Security: Create a non-root user
 RUN groupadd --system --gid 1001 nodejs && \
     useradd --system --uid 1001 --gid nodejs nextjs
 
