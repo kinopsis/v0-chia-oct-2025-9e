@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { LogOut, Moon, Sun, Menu, X, Building2 } from "lucide-react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@wrksz/themes/client"
 import { useRouter, usePathname } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
