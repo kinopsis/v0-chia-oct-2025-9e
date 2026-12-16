@@ -44,7 +44,7 @@ const nextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vg-bunny-cdn.b-cdn.net; style-src 'self' 'unsafe-inline' https://vg-bunny-cdn.b-cdn.net https://fonts.googleapis.com; img-src 'self' blob: data: https:; font-src 'self' data: https://vg-bunny-cdn.b-cdn.net https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://va.vercel-scripts.com https://vg-bunny-cdn.b-cdn.net https://na-cloudflare.vg-stuff.com https://eu-gcp-api.vg-stuff.com https://na-gcp-api.vg-stuff.com wss://na-gcp-api.vg-stuff.com https://firestore.googleapis.com https://voiceglow.org https://*.r2.dev; media-src 'self' https://*.r2.dev; worker-src 'self' blob:; frame-ancestors 'none';",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vg-bunny-cdn.b-cdn.net; style-src 'self' 'unsafe-inline' https://vg-bunny-cdn.b-cdn.net https://fonts.googleapis.com; img-src 'self' blob: data: https:; font-src 'self' data: https://vg-bunny-cdn.b-cdn.net https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://va.vercel-scripts.com https://vg-bunny-cdn.b-cdn.net https://na-cloudflare.vg-stuff.com https://new.na-cloudflare.vg-stuff.com https://eu-gcp-api.vg-stuff.com https://na-gcp-api.vg-stuff.com https://new.na-gcp-api.vg-stuff.com wss://na-gcp-api.vg-stuff.com wss://new.na-gcp-api.vg-stuff.com https://firestore.googleapis.com https://voiceglow.org https://*.r2.dev; media-src 'self' https://*.r2.dev; worker-src 'self' blob:; frame-ancestors 'none';",
           },
           {
             key: 'Strict-Transport-Security',
