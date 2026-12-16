@@ -112,7 +112,7 @@ export function Header() {
             </Link>
 
             <a
-              href="https://chia-cundinamarca.gov.co/web/directorio-2/"
+              href="https://site.chia-cundinamarca.gov.co/node/602"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded px-2 py-1 text-white hover:text-yellow-300 focus-visible:ring-white dark:text-foreground dark:hover:text-primary dark:focus-visible:ring-ring inline-flex items-center gap-1"
@@ -238,7 +238,7 @@ export function Header() {
             </Link>
 
             <a
-              href="https://chia-cundinamarca.gov.co/web/directorio-2/"
+              href="https://site.chia-cundinamarca.gov.co/node/602"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded px-2 py-1 text-white hover:text-yellow-300 focus-visible:ring-white dark:text-foreground dark:hover:text-primary dark:focus-visible:ring-ring"
